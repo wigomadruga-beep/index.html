@@ -1,0 +1,33 @@
+cat > index.html <<'EOF'
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Teste QR (educacional)</title>
+</head>
+<body>
+  <h1>Teste QR — ambiente de laboratório</h1>
+  <p>Se você está vendo isso, o link foi aberto.</p>
+
+  <script>
+    // URL do webhook.site que você forneceu
+    const webhook = "https://webhook.site/0009585b-0efd-4487-94a6-c6d7166a232f";
+
+    const payload = {
+      ts: new Date().toISOString(),
+      ua: navigator.userAgent || "unknown",
+      href: location.href,
+      ref: document.referrer || null
+    };
+
+    fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).catch(err => {
+      console.log("Falha ao enviar para webhook (ok em ambiente educacional):", err);
+    });
+  </script>
+</body>
+</html>
+EOF
